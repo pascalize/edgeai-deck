@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDEEF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="用語カード">
+<meta name="description" content="エッジAI・モデル最適化の用語カード（91語）">
+<title>エッジAI用語カード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#EDEEF0;
+  --surface:#FFFFFF;
+  --surface-2:#F6F7F8;
+  --ink:#171C22;
+  --ink-mid:#48525D;
+  --ink-dim:#77828F;
+  --line:#D4D8DD;
+  --line-soft:#E3E6E9;
+  --accent:#A4650A;
+  --accent-soft:#F5E7CE;
+  --known:#0D6455;
+  --known-soft:#DCEDE8;
+  --focus-ring:#A4650A;
+  --shadow:0 1px 2px rgba(20,26,33,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#12161A;
+    --surface:#1A1F25;
+    --surface-2:#20262D;
+    --ink:#E4E7EA;
+    --ink-mid:#A7B1BC;
+    --ink-dim:#7C8794;
+    --line:#2C343C;
+    --line-soft:#242B32;
+    --accent:#EFA93C;
+    --accent-soft:#3A2C13;
+    --known:#4FC3A8;
+    --known-soft:#12332C;
+    --focus-ring:#EFA93C;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#12161A;
+  --surface:#1A1F25;
+  --surface-2:#20262D;
+  --ink:#E4E7EA;
+  --ink-mid:#A7B1BC;
+  --ink-dim:#7C8794;
+  --line:#2C343C;
+  --line-soft:#242B32;
+  --accent:#EFA93C;
+  --accent-soft:#3A2C13;
+  --known:#4FC3A8;
+  --known-soft:#12332C;
+  --focus-ring:#EFA93C;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+/* ---------- masthead ---------- */
+header.mast{
+  padding:38px 0 22px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+}
+.mast-id{display:flex;flex-direction:column;gap:6px}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+h1{
+  margin:0;
+  font-family:"IBM Plex Sans JP",system-ui,sans-serif;
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:.01em;
+  text-wrap:balance;
+}
+.sub{margin:0;font-size:13px;color:var(--ink-mid);max-width:62ch}
+
+.gauge{display:flex;align-items:baseline;gap:10px;font-family:"IBM Plex Mono",monospace}
+.gauge b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1}
+.gauge span{font-size:12px;color:var(--ink-dim);letter-spacing:.06em}
+.bar{width:150px;height:4px;background:var(--line-soft);border-radius:2px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--known);width:0;transition:width .35s ease}
+
+/* ---------- controls ---------- */
+.controls{
+  position:sticky;top:0;z-index:20;
+  background:var(--ground);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  display:flex;flex-direction:column;gap:10px;
+}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.search{
+  flex:1 1 220px;min-width:180px;
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:0 10px;
+}
+.search input{
+  flex:1;border:0;background:transparent;color:var(--ink);
+  font-family:inherit;font-size:14px;padding:8px 0;outline:none;
+}
+.search svg{flex:none;opacity:.5}
+
+button{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;
+  letter-spacing:.03em;
+  color:var(--ink-mid);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:7px 11px;
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+button:hover{color:var(--ink);border-color:var(--ink-dim)}
+button[aria-pressed="true"], button.on{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:"IBM Plex Sans JP",sans-serif;
+  font-size:12.5px;
+  padding:5px 10px;
+}
+.chip .n{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;
+  opacity:.65;
+  margin-left:5px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- grid ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--line);
+  border-radius:3px;
+  padding:13px 14px 14px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:border-color .15s,transform .12s;
+}
+.card:hover{border-color:var(--ink-dim);transform:translateY(-1px)}
+.card.open{border-left-color:var(--accent)}
+.card.known{border-left-color:var(--known)}
+.card.known .term{color:var(--ink-mid)}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.meta{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--ink-dim);
+  text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;gap:7px;
+  flex-wrap:wrap;
+}
+.pri{color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:0 4px;font-size:9px;letter-spacing:.06em}
+.exp{opacity:.75}
+
+.mark{
+  flex:none;
+  width:22px;height:22px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--surface-2);
+  display:grid;place-items:center;
+  padding:0;
+}
+.mark svg{width:12px;height:12px;stroke:var(--ink-dim);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s}
+.card.known .mark{background:var(--known-soft);border-color:var(--known)}
+.card.known .mark svg{stroke:var(--known);opacity:1}
+
+.term{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:15.5px;
+  font-weight:600;
+  line-height:1.4;
+  margin:9px 0 0;
+  color:var(--ink);
+  word-break:break-word;
+}
+.term.jp{font-family:"IBM Plex Sans JP",sans-serif;font-size:16px}
+
+.def{
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+  font-size:13.5px;
+  line-height:1.75;
+  color:var(--ink-mid);
+}
+.card.open .def{display:block;animation:rise .22s ease both}
+.def b{color:var(--ink);font-weight:600}
+.def ul{margin:6px 0 0;padding-left:18px}
+.def li{margin:2px 0}
+.def code{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;
+  background:var(--surface-2);
+  border:1px solid var(--line-soft);
+  border-radius:2px;
+  padding:1px 4px;
+}
+.hint{
+  margin-top:9px;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-dim);
+  opacity:.8;
+}
+.card.open .hint{display:none}
+
+@keyframes rise{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+.empty{
+  padding:60px 20px;text-align:center;color:var(--ink-dim);
+  font-family:"IBM Plex Mono",monospace;font-size:13px;
+}
+
+/* ---------- focus mode ---------- */
+.focus{
+  position:fixed;inset:0;z-index:60;
+  background:var(--ground);
+  display:none;
+  flex-direction:column;
+}
+.focus.on{display:flex}
+.f-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 20px;border-bottom:1px solid var(--line);
+}
+.f-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.f-body{flex:1;display:grid;place-items:center;padding:24px 20px;overflow-y:auto}
+.f-card{
+  width:100%;max-width:640px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  border-radius:4px;
+  padding:32px 30px;
+  box-shadow:var(--shadow);
+}
+.f-meta{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+.f-term{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:clamp(20px,4.2vw,30px);
+  font-weight:600;line-height:1.35;margin:0;
+  text-wrap:balance;word-break:break-word;
+}
+.f-term.jp{font-family:"IBM Plex Sans JP",sans-serif}
+.f-def{
+  margin-top:20px;padding-top:18px;
+  border-top:1px dashed var(--line);
+  font-size:15px;line-height:1.85;color:var(--ink-mid);
+  display:none;
+}
+.f-card.open .f-def{display:block;animation:rise .22s ease both}
+.f-def b{color:var(--ink);font-weight:600}
+.f-def code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:2px;padding:1px 4px}
+.f-def ul{margin:8px 0 0;padding-left:20px}
+.f-tip{
+  padding:12px 20px;border-top:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-dim);
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+}
+kbd{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;
+  border:1px solid var(--line);border-radius:2px;
+  padding:1px 5px;background:var(--surface);color:var(--ink-mid);
+}
+
+footer{
+  margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--ink-dim);
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 14px 60px}
+  header.mast{padding:22px 0 16px;gap:12px}
+  h1{font-size:20px}
+  .sub{font-size:12.5px}
+  .gauge b{font-size:23px}
+  .bar{width:118px}
+  .grid{grid-template-columns:1fr;gap:10px}
+
+  /* ボタン列は折り返さず横スクロール */
+  .controls{padding:10px 0}
+  .row.scroll{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:2px;
+  }
+  .row.scroll::-webkit-scrollbar{display:none}
+  .row.scroll button{flex:none}
+  .chips{
+    flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+
+  button{padding:9px 13px;font-size:12.5px}
+  .search input{padding:10px 0;font-size:16px} /* iOSの自動ズーム防止 */
+
+  /* タップ領域を広げる */
+  .mark{width:34px;height:34px}
+  .mark svg{width:15px;height:15px}
+  .card{padding:14px 15px 15px}
+  .term{font-size:16px}
+  .term.jp{font-size:16.5px}
+  .def{font-size:14px}
+
+  .f-card{padding:26px 20px}
+  .f-bar{padding:12px 14px}
+  .f-tip{gap:10px;font-size:10px;padding:10px 14px}
+}
+
+/* ノッチ対応 */
+@supports(padding:max(0px)){
+  .f-bar{padding-top:max(12px,env(safe-area-inset-top))}
+  .f-tip{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .wrap{
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right));
+  }
+}
+
+*{-webkit-tap-highlight-color:transparent}
+.card,.chip,button{touch-action:manipulation}
+
+/* 操作ヒントは入力手段に合わせて出し分け */
+.tip-touch{display:none}
+@media (hover:none) and (pointer:coarse){
+  .tip-key{display:none}
+  .tip-touch{display:inline}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="mast-id">
+    <div class="eyebrow">Edge AI / Deployment — Terminology Deck</div>
+    <h1>エッジAI用語カード</h1>
+    <p class="sub">用語集 §1〜§9 を単語帳にしたもの。カードをクリックすると意味が出ます。「覚えた」はこのブラウザに記録されます。</p>
+  </div>
+  <div>
+    <div class="gauge"><b id="gKnown">0</b><span>/ <span id="gTotal">0</span> 覚えた</span></div>
+    <div class="bar"><i id="gBar"></i></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="row scroll">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="用語・意味を検索" autocomplete="off">
+    </label>
+    <button id="bFocus">集中モード</button>
+    <button id="bShuffle">シャッフル</button>
+    <button id="bReveal">すべて表示</button>
+    <button id="bHideKnown" aria-pressed="false">覚えたを隠す</button>
+    <button id="bReset">記録をリセット</button>
+  </div>
+  <div class="row chips" id="chips"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">該当する用語がありません</div>
+
+<footer>
+  <span>出典: 用語集.md §1〜§9</span>
+  <span class="mono">⏳ = 賞味期限のある知識（ツール・SDK固有）</span>
+</footer>
+</div>
+
+<div class="focus" id="focus">
+  <div class="f-bar">
+    <span class="f-count" id="fCount">0 / 0</span>
+    <div class="row" style="gap:6px">
+      <button id="fKnown">覚えた</button>
+      <button id="fClose">閉じる</button>
+    </div>
+  </div>
+  <div class="f-body">
+    <div class="f-card" id="fCard">
+      <div class="f-meta" id="fMeta"></div>
+      <p class="f-term" id="fTerm"></p>
+      <div class="f-def" id="fDef"></div>
+    </div>
+  </div>
+  <div class="f-tip">
+    <span class="tip-touch">タップで意味を表示 · 左右スワイプで移動</span>
+    <span class="tip-key"><kbd>Space</kbd> 意味を表示</span>
+    <span class="tip-key"><kbd>←</kbd> <kbd>→</kbd> 移動</span>
+    <span class="tip-key"><kbd>K</kbd> 覚えた</span>
+    <span class="tip-key"><kbd>Esc</kbd> 閉じる</span>
+  </div>
+</div>
+
+<script>
+const CATS = [
+  ["flow","仕事の骨格"],
+  ["quant","数値精度と量子化"],
+  ["compress","圧縮手法"],
+  ["hw","ハードウェア"],
+  ["fmt","フォーマットとツール"],
+  ["perf","性能を測る言葉"],
+  ["av","自動運転・3D認識"],
+  ["auto","自動車業界"]
+];
+
+// p:true = 「最初に押さえる20語」 / x:true = ⏳ 賞味期限あり / j:true = 日本語見出し
+const DATA = [
+  // ---- 仕事の骨格 ----
+  {c:"flow",t:"学習（Training）",j:1,d:"データからモデルの重みを決める工程。<b>この職種では基本的に扱いません。</b>"},
+  {c:"flow",t:"推論（Inference）",j:1,p:1,d:"学習済みモデルに入力を与えて出力を得ること。<b>この職種の主戦場。</b>"},
+  {c:"flow",t:"計算グラフ",j:1,p:1,d:"モデルを「<b>演算ノードとその接続</b>」として表したもの。重みの数値もここに含まれます。"},
+  {c:"flow",t:"オペレータ（op）",j:1,p:1,d:"Conv、ReLU、MatMul など<b>演算の1単位</b>。「この op がターゲット未サポート」といった使い方をします。"},
+  {c:"flow",t:"エクスポート",j:1,d:"PyTorchのモデルを、Pythonから切り離した静的な形式に変換すること。「<b>凍らせる</b>」と表現されます。"},
+  {c:"flow",t:"トレース（tracing）",j:1,d:"モデルを実際に1回動かして、通った演算を記録する方式。<b>1回で通った枝しか記録されない</b>ため、テンソルの値に依存する <code>if</code> があると壊れます。ONNXエクスポートも <code>torch.export</code> も、この方式ゆえに<b>同じ壁で詰まります</b>。"},
+  {c:"flow",t:"動的shape / 静的shape",j:1,d:"入力サイズが実行時まで決まらないか、事前に確定しているか。<b>動的shapeは最適化の敵</b>で、コンパイラはバッファサイズを決められません。"},
+  {c:"flow",t:"コンパイル",j:1,d:"計算グラフを、特定チップ向けの実行可能な形式に変換すること。通常のコンパイラがC++を機械語にするのと同じ発想。"},
+  {c:"flow",t:"レイヤー融合（Layer Fusion）",j:1,p:1,d:"連続する層（例: Conv → BatchNorm → ReLU）を1つのカーネルにまとめる最適化。<b>メモリ往復が減って速くなります。</b>"},
+  {c:"flow",t:"グラフ分割（graph partitioning）",j:1,d:"グラフの各部分を、どのバックエンド（NPU / GPU / CPU）で実行するか割り当てること。<b>ここでNPUに載らなかった部分がフォールバックします。</b>"},
+  {c:"flow",t:"フォールバック（fallback）",j:1,p:1,d:"NPUで実行できない層がCPUに落ちること。<b>「動くが期待ほど速くない」の主犯。</b> NPUとCPUを行き来する転送コストで、かえって遅くなることもあります。"},
+  {c:"flow",t:"デプロイ",j:1,d:"実機で動く状態まで持っていくこと。<b>この職種の成果地点。</b>"},
+
+  // ---- 数値精度と量子化 ----
+  {c:"quant",t:"FP32 / FP16 / BF16 / INT8 / INT4",p:1,d:"数値の表現形式。FP=浮動小数点、INT=整数。<b>多くの車載NPUはINT8演算に特化</b>しているため、量子化しないとNPU性能をほぼ使えません。"},
+  {c:"quant",t:"量子化（Quantization）",j:1,p:1,d:"数値の表現精度を落とす手法。FP32→INT8で<b>メモリ1/4、演算スループット数倍</b>。この分野で最重要の手札。"},
+  {c:"quant",t:"スケール（S）とゼロ点（Z）",j:1,d:"量子化の変換係数。実数 <code>r</code> と整数 <code>q</code> を <code>r = S × (q − Z)</code> で対応づけます。<b>この2つを決めることが量子化の実体</b>です。"},
+  {c:"quant",t:"PTQ（Post-Training Quantization）",p:1,d:"学習済みモデルに対し、代表データを流して値の範囲を測り、スケールを決める方式。<b>労力小、精度は落ちうる。</b> まずこれを試すのが定石。"},
+  {c:"quant",t:"QAT（Quantization-Aware Training）",p:1,d:"学習中から「量子化される前提」で fake quant を挟んで<b>再学習</b>する方式。労力大、精度は高い。PTQで足りないときの手段。"},
+  {c:"quant",t:"キャリブレーション",j:1,p:1,d:"PTQで代表データを流して値の分布を測る工程。<b>手法に MinMax / Entropy / Percentile があり</b>、使うデータの選び方で精度が変わります。地味に効くノウハウ領域。"},
+  {c:"quant",t:"per-tensor / per-channel",d:"スケールをテンソル全体で1つ持つか、出力チャネルごとに持つか。<b>per-channel の方が精度が高い</b>です。"},
+  {c:"quant",t:"W8A8 / W4A16 などの表記",d:"重み（<b>W</b>eight）8bit・活性化（<b>A</b>ctivation）8bit、の意味。ツールの精度指定でよく見ます。"},
+  {c:"quant",t:"外れ値（outlier）",j:1,d:"値の範囲が極端に広い層。量子化すると<b>他の値が潰れて</b>精度が落ちる原因になります。Softmax前などが典型。"},
+  {c:"quant",t:"QDQ形式 / QOperator形式",x:1,d:"量子化モデルのONNX表現の2方式。<b>QDQ</b>は QuantizeLinear / DeQuantizeLinear を挟む形、<b>QOperator</b>は QLinearConv など専用演算子に置換する形。"},
+  {c:"quant",t:"動的量子化 / 静的量子化",j:1,x:1,d:"活性化のスケールを実行時に計算するか、事前に確定させるか。公式ガイドラインは<b>CNNには静的、RNN/Transformer系には動的</b>。"},
+
+  // ---- 圧縮手法 ----
+  {c:"compress",t:"枝刈り（Pruning）",j:1,d:"重要度の低い重みやチャネルを削除する手法。<ul><li><b>非構造化</b>: 個々の重みをゼロにする。ハードが疎行列に対応していないと実際には速くならない</li><li><b>構造化</b>: チャネルや層ごと削る。<b>実機で確実に速くなる</b>ので実務ではこちらが主役</li></ul>"},
+  {c:"compress",t:"知識蒸留（Knowledge Distillation）",j:1,d:"大きな高精度モデル（教師）の出力を真似るよう、小さなモデル（生徒）を学習させる手法。<b>「軽くしたら精度が落ちた」の埋め合わせ</b>に使います。"},
+  {c:"compress",t:"NAS（Neural Architecture Search）",d:"モデル構造そのものを自動探索する手法。"},
+  {c:"compress",t:"Depthwise Separable Convolution",d:"通常の畳み込みを2段階に分解して計算量を減らす構造。<b>MobileNet系の中核。</b>"},
+  {c:"compress",t:"MobileNet / EfficientNet",d:"もともと軽量向けに設計されたモデル群。<b>重いバックボーンの置き換え候補の定番。</b>"},
+
+  // ---- ハードウェア ----
+  {c:"hw",t:"エッジデバイス",j:1,p:1,d:"クラウドではなく<b>現場側で処理する機器</b>。車載ECU、スマホ、ロボットなど。電力・メモリ・時間の制約が厳しいのが特徴。"},
+  {c:"hw",t:"SoC（System on Chip）",p:1,d:"CPU・GPU・NPU等を1チップに統合したもの。車載やスマホの頭脳。"},
+  {c:"hw",t:"NPU / HTP / DSP / HMX",p:1,d:"AI演算専用のアクセラレータ。Qualcommでは <b>Hexagon NPU</b>、その中の実行ユニットを <b>HTP</b>（Hexagon Tensor Processor）と呼びます。"},
+  {c:"hw",t:"カーネル（kernel）",j:1,p:1,d:"GPU/NPU上で実行される<b>演算の実装単位</b>。同じ畳み込みでも実装は何通りもあり、コンパイラが実測して最速のものを選びます（カーネル自動選択）。"},
+  {c:"hw",t:"TOPS（Tera Operations Per Second）",d:"毎秒の演算回数。NPUのカタログスペックによく出ます。<b>実効性能とは別物</b>なので、鵜呑みにしないこと。"},
+  {c:"hw",t:"メモリ帯域（Memory Bandwidth）",j:1,p:1,d:"単位時間に転送できるデータ量。<b>2026年時点で、この分野は「計算量ではなくメモリ帯域が制約」というのが共通認識</b>です。最重要概念のひとつ。"},
+  {c:"hw",t:"ルーフラインモデル（Roofline）",j:1,d:"演算強度（FLOP/byte）に対して、性能が「<b>計算律速</b>」か「<b>メモリ帯域律速</b>」かを判定する図。<b>どちらの律速かで打つ手が変わる</b>ため、最適化の出発点になります。"},
+  {c:"hw",t:"NCHW / NHWC",d:"テンソルのメモリ上の並び順。(バッチ, チャネル, 高さ, 幅) と (バッチ, 高さ, 幅, チャネル)。<b>途中で変換が挟まると無駄なコピーが走る</b>ので、全体で揃えるのが定石。"},
+  {c:"hw",t:"SIMD",d:"1命令で複数データを同時処理する仕組み。CPU側の高速化の基本。"},
+  {c:"hw",t:"Compute Unit",x:1,d:"Qualcomm AI Hub の用語で、各層が <b>NPU / GPU / CPU</b> のどれで実行されたかを示すもの。<b>ここを見るのがプロファイル読解の核心。</b>"},
+  {c:"hw",t:"サーマルスロットリング",j:1,d:"発熱により、チップが自動的に性能を落とすこと。<b>エッジ特有の落とし穴</b>で、短時間のベンチマークでは見えません。連続稼働で「なぜか遅くなる」原因の筆頭。<b>持続性能とピーク性能を区別</b>すること。"},
+  {c:"hw",t:"性能電力比（perf/W, TOPS/W）",j:1,d:"消費電力あたりの性能。<b>バッテリーと排熱に制約される車載・モバイルでは、レイテンシと並ぶ評価軸</b>です。「速いが電気を食う」は不採用になり得ます。"},
+
+  // ---- フォーマットとツール ----
+  {c:"fmt",t:"ONNX",p:1,x:1,d:"Open Neural Network Exchange。計算グラフの<b>フレームワーク非依存フォーマット</b>。中身は「演算ノード＋接続関係＋重みの数値」。役割が<b>「フレームワーク間の橋」から「学習環境からデバイスへの橋」に変化</b>しました。"},
+  {c:"fmt",t:"opset",p:1,x:1,d:"ONNXの演算子セットのバージョン。<b>明示しないとPyTorchのバージョン次第で変わり、「昨日は通ったのに」の原因になります。</b> 変換エラーの頻出原因。"},
+  {c:"fmt",t:"ONNX Runtime（ORT）",x:1,d:"ONNXモデルを実行するランタイム。<b>CPUだけでも動く</b>ので、量子化の実験に最適。"},
+  {c:"fmt",t:"Execution Provider（EP）",x:1,d:"ONNX Runtime において、<b>実際の演算を担うバックエンド実装</b>。QNN EP、TensorRT EP、OpenVINO EP など。"},
+  {c:"fmt",t:"Netron",d:"ONNXなどのモデルを<b>ブラウザで可視化</b>するビューア。インストール不要。<b>最初に触るべきツール。</b>"},
+  {c:"fmt",t:"onnx-simplifier（onnxsim）",x:1,d:"ONNXグラフの冗長なノードを削減するツール。"},
+  {c:"fmt",t:"MLIR / LLVM / TVM",x:1,d:"コンパイラ基盤。<b>この領域を深掘りすると行き着く先。</b> 「モデルを自動高速化するコンパイラ開発」系の求人で、必須スキルとして挙げられることが多い。"},
+  {c:"fmt",t:"TorchScript（.pt）",x:1,d:"<code>torch.jit.trace</code> / <code>torch.jit.script</code> が出力する旧来の形式。<b>PyTorch 2.11で非推奨化されました。</b> 古い記事はこれ前提なので注意。"},
+  {c:"fmt",t:"torch.export / ExportedProgram（.pt2）",x:1,d:"PyTorch 2.x の新しいエクスポート方式。<b>Qualcomm AI Hub が現在推している形式。</b> TorchScriptとは<b>別物で互換性はありません</b>。"},
+  {c:"fmt",t:"torch.compile / TorchDynamo",x:1,d:"PyTorch内部で最適化を完結させる仕組み。<b>ONNXの役割が縮んだ一因。</b>"},
+  {c:"fmt",t:"ExecuTorch（.pte）",x:1,d:"PyTorch公式のエッジ推論ランタイム（2025年10月に1.0）。<code>torch.export</code> から直接NPUへデリゲートし、<b>ONNXを一切経由しません</b>。Qualcomm Hexagonバックエンドは production-grade。"},
+  {c:"fmt",t:"Snapdragon / Snapdragon Ride",x:1,d:"QualcommのSoC。<b>Ride は車載向けブランド。</b>"},
+  {c:"fmt",t:"SNPE → QNN → QAIRT",p:1,x:1,d:"同じ系譜のSDKの<b>名称変遷</b>。現行は <b>QAIRT</b>（Qualcomm AI Runtime SDK）。<b>3回名前が変わっている</b>ので、古い記事を読むときは注意。"},
+  {c:"fmt",t:"QNN / Qualcomm AI Engine Direct",x:1,d:"ハードに近い<b>低レベルAPI</b>。"},
+  {c:"fmt",t:"qairt-converter",x:1,d:"QAIRTの統合コンバータ。<b>ONNX / TensorFlow / TFLite / PyTorch の4形式を対等に受け付けます。</b> ONNXが推奨と書かれた公式文書は見当たりません。"},
+  {c:"fmt",t:"DLC（Deep Learning Container）",x:1,d:"QAIRTが出力する中間形式。<b>ハードウェア非依存。</b> 新規に試すならこれ。"},
+  {c:"fmt",t:"context binary",x:1,d:"SoC固有にコンパイル済みのバイナリ。<b>2026年に非推奨化・削除予告あり。</b> 古い記事の手順をそのまま真似ないこと。"},
+  {c:"fmt",t:"AIMET",x:1,d:"Qualcommの<b>量子化・圧縮ツールキット</b>。PyTorch版とONNX版があります。"},
+  {c:"fmt",t:"Qualcomm AI Hub",x:1,d:"クラウド上の<b>実機</b>でモデルを変換・プロファイルできる<b>無料</b>サービス。<b>実機購入が不要</b>なのが最大の価値。"},
+  {c:"fmt",t:"LiteRT（旧 TensorFlow Lite / TFLite）",x:1,d:"モバイル向け軽量ランタイム。<b>Qualcomm × Android では、ONNXよりこちらが推奨・既定です。</b>"},
+  {c:"fmt",t:"TensorRT",p:1,x:1,d:"NVIDIA向け推論最適化ライブラリ。<b>公式に「ONNXが取り込みの primary means」と明記</b>されています。"},
+  {c:"fmt",t:"trtexec / .engine",x:1,d:"TensorRTのCLIツールと、その出力する<b>エンジンファイル</b>。エンジンは<b>ハードウェア固有</b>で、別のSoCでは動きません。"},
+  {c:"fmt",t:"Torch-TensorRT",x:1,d:"PyTorchから直接TensorRTを使う経路。<b>ONNXより上には位置づけられていません。</b>"},
+  {c:"fmt",t:"Polygraphy",x:1,d:"TensorRTのデバッグツール。<b>ONNX Runtimeとの出力をレイヤーごとに突き合わせ</b>、どこで数値がズレたかを特定できます。"},
+  {c:"fmt",t:"Jetson / DRIVE",x:1,d:"NVIDIAの<b>組み込み向け／車載向け</b>プラットフォーム。"},
+  {c:"fmt",t:"CUDA / cuDNN / Nsight",x:1,d:"GPUプログラミング環境、DNN用ライブラリ、<b>プロファイラ</b>。"},
+
+  // ---- 性能 ----
+  {c:"perf",t:"レイテンシ（Latency）",j:1,p:1,d:"入力から出力までの所要時間。<b>車載では最重要指標。</b> 30ms以内に終わらないと事故になる、という世界。"},
+  {c:"perf",t:"スループット（Throughput）",j:1,d:"単位時間あたりの処理数。バッチ処理では重要ですが、<b>車載ではレイテンシ優先。</b>"},
+  {c:"perf",t:"プロファイリング",j:1,p:1,d:"<b>どこが遅いかを実測で特定する</b>こと。「たぶんここが遅いだろう」で手を動かさない——直感は驚くほど外れます。"},
+  {c:"perf",t:"中央値 / p90 / p99",d:"レイテンシは<b>平均でなく中央値で測る</b>のが基本（ウォームアップやOSノイズに引きずられるため）。p90/p99も見ると本番の感覚に近づきます。"},
+  {c:"perf",t:"ウォームアップ",j:1,d:"最初の数回は初期化コストで遅いため、<b>計測から除外する</b>こと。10回捨てて100回の中央値、が定石。"},
+  {c:"perf",t:"E2E（End-to-End）レイテンシ",d:"前処理・推論・後処理を含む<b>全体</b>の時間。<b>モデル本体だけ速くしても全体は速くならない</b>ので、常にこちらを見ます。"},
+  {c:"perf",t:"バッチサイズ（Batch Size）",j:1,d:"一度に処理する入力の数。<b>車載・エッジでは基本的に「1」です。</b> データセンターの常識が通じません。バッチ1では行列が細長くなり、<b>ハードウェアの利用効率が構造的に低くなります</b>。"},
+  {c:"perf",t:"コールドスタート",j:1,d:"初回実行時に発生する、エンジンのロードやメモリ確保のコスト。<b>2回目以降とは桁違いに遅い</b>ことがあり、起動直後の応答で効いてきます。"},
+  {c:"perf",t:"コサイン類似度 / 相対誤差",j:1,d:"変換前後で出力がどれだけズレたかを測る指標。<b>「精度が落ちた」を判定する最初の道具。</b> まずこれで層ごとにあたりを付け、最後にタスク指標で確認するのが実務的。"},
+  {c:"perf",t:"mAP（mean Average Precision）",d:"物体検出の代表的な<b>精度</b>指標。"},
+  {c:"perf",t:"NMS（Non-Maximum Suppression）",d:"重複した検出枠を除去する<b>後処理</b>。<b>CPUで動いていてボトルネックになっているケースが非常に多い</b>、隠れた主犯。"},
+  {c:"perf",t:"MLPerf",d:"業界標準の推論<b>ベンチマーク</b>群。求人票や技術記事で頻出。"},
+
+  // ---- 自動運転・3D認識 ----
+  {c:"av",t:"点群（Point Cloud）",j:1,d:"LiDARが返す「(x, y, z, 反射強度) の点の集合」。<b>順序がなく、不規則で疎</b>なため、そのままCNNにかけられません。"},
+  {c:"av",t:"LiDAR",d:"レーザーで距離を測るセンサ。<b>正確な3次元形状</b>が得られる一方、<b>物体の種類判別は苦手</b>。だからカメラと組み合わせます。"},
+  {c:"av",t:"ボクセル化",j:1,d:"空間を3Dのマス目に区切り、各マスの点をまとめる手法（VoxelNet, SECOND など）。"},
+  {c:"av",t:"PointNet / PointNet++",d:"点群を<b>直接扱う</b>モデル系列。ボクセル化しないアプローチ。"},
+  {c:"av",t:"BEV（Bird's-Eye View）",d:"真上から見下ろした俯瞰表現。<b>カメラとLiDARを統合する「共通言語」</b>として使われます。"},
+  {c:"av",t:"BEVFusion",d:"カメラ画像とLiDAR点群を<b>BEV空間で統合</b>する代表的なモデル。"},
+  {c:"av",t:"マルチモーダル",j:1,d:"複数種類のセンサ入力を同時に扱うこと。<b>最適化担当にとっては難所</b>で、ボクセル化やBEV投影が標準演算子で表しづらく、<b>カスタムオペレータが必要になりがち</b>です。"},
+  {c:"av",t:"sparse convolution",d:"疎な点群向けの畳み込み。<b>コンパイラのサポートが薄い</b>ことが多く、詰まりどころ。"},
+  {c:"av",t:"VLA（Vision-Language-Action）",d:"視覚と言語から<b>行動を出力</b>するモデル。2026年時点で車載への搭載が始まっています。"},
+
+  // ---- 自動車業界 ----
+  {c:"auto",t:"ECU（Electronic Control Unit）",d:"車載の電子制御ユニット。"},
+  {c:"auto",t:"機能安全 / ISO 26262",j:1,d:"自動車の電子システムに対する<b>国際安全規格</b>。"},
+  {c:"auto",t:"ASIL（Automotive Safety Integrity Level）",d:"ISO 26262 の安全水準。<b>A〜Dの4段階で、Dが最も厳しい。</b> 車載ソフトの制約の源。"},
+  {c:"auto",t:"SDV（Software Defined Vehicle）",d:"ソフトウェアで機能が定義・更新される車。<b>業界の潮流。</b>"},
+  {c:"auto",t:"Tier-1",d:"自動車メーカー（OEM）に<b>直接部品を供給する</b>サプライヤ。Bosch、Denso など。"}
+];
+
+DATA.forEach((d,i)=>{ d.i=i; d.key="t"+i; });
+const CATNAME = Object.fromEntries(CATS);
+
+/* ---- storage ---- */
+const KEY="edgeai-deck-known-v1";
+let known=new Set();
+try{ const raw=localStorage.getItem(KEY); if(raw) known=new Set(JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify([...known])); }catch(e){} }
+
+/* ---- state ---- */
+let cat="all", query="", hideKnown=false, order=DATA.map(d=>d.i);
+
+const $=id=>document.getElementById(id);
+const grid=$("grid");
+
+function visible(){
+  return order.map(i=>DATA[i]).filter(d=>{
+    if(cat==="pri" && !d.p) return false;
+    if(cat!=="all" && cat!=="pri" && d.c!==cat) return false;
+    if(hideKnown && known.has(d.key)) return false;
+    if(query){
+      const hay=(d.t+" "+d.d.replace(/<[^>]+>/g,"")).toLowerCase();
+      if(!hay.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+function chipRow(){
+  const counts={all:DATA.length, pri:DATA.filter(d=>d.p).length};
+  CATS.forEach(([k])=>counts[k]=DATA.filter(d=>d.c===k).length);
+  const items=[["all","すべて"],["pri","最重要20"],...CATS];
+  $("chips").innerHTML=items.map(([k,label])=>
+    `<button class="chip${cat===k?" on":""}" data-cat="${k}">${label}<span class="n">${counts[k]}</span></button>`
+  ).join("");
+}
+
+function render(){
+  const list=visible();
+  grid.innerHTML=list.map(d=>{
+    const isK=known.has(d.key);
+    return `<article class="card${isK?" known":""}" data-key="${d.key}" tabindex="0" role="button" aria-expanded="false">
+      <div class="card-top">
+        <div class="meta">
+          <span>${String(d.i+1).padStart(2,"0")}</span>
+          <span>${CATNAME[d.c]}</span>
+          ${d.p?'<span class="pri">最重要</span>':''}
+          ${d.x?'<span class="exp" title="賞味期限のある知識">⏳</span>':''}
+        </div>
+        <button class="mark" data-mark="${d.key}" aria-label="覚えたに切り替え" aria-pressed="${isK}">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </button>
+      </div>
+      <p class="term${d.j?" jp":""}">${d.t}</p>
+      <div class="hint">クリックで意味を表示</div>
+      <div class="def">${d.d}</div>
+    </article>`;
+  }).join("");
+  $("empty").style.display=list.length?"none":"block";
+  gauge();
+}
+
+function gauge(){
+  const n=known.size, t=DATA.length;
+  $("gKnown").textContent=n; $("gTotal").textContent=t;
+  $("gBar").style.width=(t?Math.round(n/t*100):0)+"%";
+}
+
+/* ---- grid events ---- */
+grid.addEventListener("click",e=>{
+  const mk=e.target.closest("[data-mark]");
+  if(mk){
+    e.stopPropagation();
+    const k=mk.dataset.mark;
+    known.has(k)?known.delete(k):known.add(k);
+    save();
+    if(hideKnown) render(); else {
+      const card=mk.closest(".card");
+      card.classList.toggle("known",known.has(k));
+      mk.setAttribute("aria-pressed",known.has(k));
+      gauge();
+    }
+    return;
+  }
+  const card=e.target.closest(".card");
+  if(card){
+    const open=card.classList.toggle("open");
+    card.setAttribute("aria-expanded",open);
+  }
+});
+grid.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("card")){
+    e.preventDefault(); e.target.click();
+  }
+});
+
+/* ---- controls ---- */
+$("chips").addEventListener("click",e=>{
+  const b=e.target.closest("[data-cat]"); if(!b) return;
+  cat=b.dataset.cat; chipRow(); render();
+});
+$("q").addEventListener("input",e=>{ query=e.target.value.trim().toLowerCase(); render(); });
+$("bShuffle").addEventListener("click",()=>{
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  render();
+});
+$("bReveal").addEventListener("click",()=>{
+  const cards=[...grid.querySelectorAll(".card")];
+  const anyClosed=cards.some(c=>!c.classList.contains("open"));
+  cards.forEach(c=>{ c.classList.toggle("open",anyClosed); c.setAttribute("aria-expanded",anyClosed); });
+  $("bReveal").textContent=anyClosed?"すべて隠す":"すべて表示";
+});
+$("bHideKnown").addEventListener("click",()=>{
+  hideKnown=!hideKnown;
+  $("bHideKnown").setAttribute("aria-pressed",hideKnown);
+  render();
+});
+$("bReset").addEventListener("click",()=>{
+  known.clear(); save(); render();
+});
+
+/* ---- focus mode ---- */
+let fList=[], fIdx=0;
+const focusEl=$("focus"), fCard=$("fCard");
+
+function openFocus(){
+  fList=visible(); if(!fList.length) return;
+  fIdx=0; focusEl.classList.add("on"); document.body.style.overflow="hidden";
+  paintFocus();
+}
+function closeFocus(){
+  focusEl.classList.remove("on"); document.body.style.overflow="";
+  render();
+}
+function paintFocus(){
+  const d=fList[fIdx]; if(!d) return;
+  $("fCount").textContent=`${fIdx+1} / ${fList.length}`;
+  $("fMeta").textContent=[CATNAME[d.c], d.p?"最重要":null, d.x?"⏳ 賞味期限あり":null].filter(Boolean).join("  ·  ");
+  const term=$("fTerm");
+  term.textContent=d.t; term.className="f-term"+(d.j?" jp":"");
+  $("fDef").innerHTML=d.d;
+  fCard.classList.remove("open");
+  const k=known.has(d.key);
+  $("fKnown").classList.toggle("on",k);
+  $("fKnown").textContent=k?"✓ 覚えた":"覚えた";
+}
+function move(n){
+  fIdx=(fIdx+n+fList.length)%fList.length; paintFocus();
+}
+$("bFocus").addEventListener("click",openFocus);
+$("fClose").addEventListener("click",closeFocus);
+fCard.addEventListener("click",()=>fCard.classList.toggle("open"));
+$("fKnown").addEventListener("click",e=>{
+  e.stopPropagation();
+  const d=fList[fIdx];
+  known.has(d.key)?known.delete(d.key):known.add(d.key);
+  save(); paintFocus(); gauge();
+});
+document.addEventListener("keydown",e=>{
+  if(!focusEl.classList.contains("on")) return;
+  if(e.key==="Escape"){ closeFocus(); }
+  else if(e.key===" "){ e.preventDefault(); fCard.classList.toggle("open"); }
+  else if(e.key==="ArrowRight"){ move(1); }
+  else if(e.key==="ArrowLeft"){ move(-1); }
+  else if(e.key==="k"||e.key==="K"){ $("fKnown").click(); }
+});
+
+/* ---- スワイプ（集中モード） ---- */
+(function(){
+  const body=document.querySelector(".f-body");
+  let x0=null,y0=null,t0=0;
+  body.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1) return;
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now();
+  },{passive:true});
+  body.addEventListener("touchend",e=>{
+    if(x0===null) return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-x0, dy=t.clientY-y0;
+    x0=null;
+    if(Date.now()-t0>600) return;                 // ゆっくりな動きは無視
+    if(Math.abs(dx)<48 || Math.abs(dx)<Math.abs(dy)*1.5) return; // 縦スクロールは無視
+    move(dx<0?1:-1);
+  },{passive:true});
+})();
+
+chipRow(); render();
+</script>
+</body>
+</html>
